@@ -1,0 +1,7 @@
+### Moderation state. Only approved stories are shown to the public.
+enum: StoryStatus
+serialized: byName
+values:
+  - pending
+  - approved
+  - rejected

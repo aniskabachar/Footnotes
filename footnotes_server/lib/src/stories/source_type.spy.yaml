@@ -1,0 +1,10 @@
+### Where a story comes from. Shown as the source badge (F2).
+enum: SourceType
+serialized: byName
+values:
+  - archive
+  - eyewitness
+  - familyMemory
+  - book
+  - news
+  - website

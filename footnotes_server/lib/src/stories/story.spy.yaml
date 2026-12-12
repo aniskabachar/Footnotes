@@ -1,0 +1,44 @@
+### A story pinned to a real place.
+class: Story
+table: story
+fields:
+  ### Stable key for stories loaded from the seed file. Null for user-submitted stories.
+  seedKey: String?
+  title: String
+  ### Story text, or the edited transcript of an oral history.
+  body: String
+  ### BCP-47 language code of [body], e.g. en-IN or hi-IN.
+  language: String
+  placeName: String
+  latitude: double
+  longitude: double
+  era: Era
+  sourceType: SourceType
+  ### Book + page, archive file number, URL, or the speaker's name.
+  sourceDetail: String
+  ### Who allowed the story to be shared.
+  permissionFrom: String
+  thenPhotoUrl: String?
+  nowPhotoUrl: String?
+  ### The speaker's own voice (F4).
+  originalAudioUrl: String?
+  ### Recorded permission clip (F4).
+  permissionAudioUrl: String?
+  status: StoryStatus, default=pending
+  ### Human translations of [body], keyed by BCP-47 language code. Narration
+  ### (F3) is offered in [language] plus each of these.
+  translations: Map<String, String>?
+  ### Auth user id of the contributor. Null for seeded stories. Never sent to
+  ### the app.
+  authorId: UuidValue?, scope=serverOnly
+  createdAt: DateTime, default=now
+indexes:
+  story_author_idx:
+    fields: authorId
+  story_seed_key_idx:
+    fields: seedKey
+    unique: true
+  story_location_idx:
+    fields: latitude, longitude
+  story_status_idx:
+    fields: status

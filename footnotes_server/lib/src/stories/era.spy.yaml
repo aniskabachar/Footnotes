@@ -1,0 +1,12 @@
+### The historical period a story belongs to. Drives the era filter (F5).
+enum: Era
+serialized: byName
+values:
+  ### Before 1800.
+  - before1800
+  ### 1800 to 1947.
+  - colonial
+  ### 1947 to 1990.
+  - postIndependence
+  ### 1990 to today.
+  - modern
