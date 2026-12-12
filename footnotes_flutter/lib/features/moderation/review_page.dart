@@ -30,6 +30,7 @@ class ReviewPage extends ConsumerWidget {
           'REVIEW SUBMISSIONS',
           style: mono(size: 12, color: FnColors.ink),
         ),
+        actions: const [_PrepareNarrationsButton()],
       ),
       body: pending.when(
         loading: () => const Center(
@@ -153,6 +154,49 @@ class _SubmissionState extends ConsumerState<_Submission> {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Narrates every approved story in all its languages ahead of time, so
+/// listeners never wait for the voice service.
+class _PrepareNarrationsButton extends StatefulWidget {
+  const _PrepareNarrationsButton();
+
+  @override
+  State<_PrepareNarrationsButton> createState() =>
+      _PrepareNarrationsButtonState();
+}
+
+class _PrepareNarrationsButtonState extends State<_PrepareNarrationsButton> {
+  bool _busy = false;
+
+  Future<void> _prepare() async {
+    setState(() => _busy = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final count = await client.moderation.prepareAllNarrations();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Preparing narrations for $count stories. This runs on the '
+            'server and can take a few minutes.',
+          ),
+        ),
+      );
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(friendlyError(e))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: 'Prepare all narrations',
+      onPressed: _busy ? null : _prepare,
+      icon: const Icon(Icons.record_voice_over_outlined),
     );
   }
 }
