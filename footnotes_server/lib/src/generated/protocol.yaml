@@ -1,0 +1,43 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+question:
+  - nearby:
+  - ask:
+  - answer:
+contribute:
+  - uploadTicket:
+  - transcribe:
+  - submit:
+  - myStories:
+moderation:
+  - isModerator:
+  - pending:
+  - approve:
+  - reject:
+story:
+  - nearby:
+  - getStory:
+  - confirm:
+  - unconfirm:
+tour:
+  - create:
+  - join:
+  - next:
+  - previous:
+  - end:
+  - watch:
+narration:
+  - getNarration:
