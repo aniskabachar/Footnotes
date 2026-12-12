@@ -47,4 +47,4 @@ jobs:
 
       - name: Run tests
         working-directory: footnotes_server
-        run: dart test
+        run: dart test --reporter github
