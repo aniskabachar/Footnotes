@@ -58,11 +58,15 @@ Set these in `footnotes_server/config/passwords.yaml` locally (never commit it) 
 | Name | Purpose |
 |---|---|
 | `gnaniApiKey` | Gnani API key for narration and transcription. Optional: without it, the app uses the device voice and contributors type their story. |
-| `adminEmails` | Comma-separated emails of the people who may approve stories. |
+| `adminEmails` | Comma-separated emails of the people who may approve stories. Accounts with Serverpod's admin scope are moderators too. |
 
 ### Adding real stories
 
-Fill `footnotes_server/web/seed/stories_seed.json` (the file explains each field) and put photos and audio in `footnotes_server/web/static/media/`. Entries are matched by their `seedKey`, so editing the file and restarting updates them in place. Add a `translations` map (language code to text) for every language a story should be narrated in. Gnani reads text aloud; it does not translate.
+Fill `footnotes_server/web/seed/stories_seed.json` (the file explains each field) and put photos and audio in `footnotes_server/web/static/media/`. Entries are matched by their `seedKey`, so editing the file and restarting updates them in place. Add a `translations` map (language code to text) for every language a story should be narrated in. Gnani reads text aloud; it does not translate. Moderators can also add or edit translations from the story page in the app.
+
+### Moderating
+
+Moderators see **Review submissions** in the menu: listen to each permission clip, then approve or reject. Approving a story starts preparing its narrations in the background, and the voice button in the review queue prepares narrations for every approved story at once, so nobody waits for the voice service.
 
 ## Tests
 
