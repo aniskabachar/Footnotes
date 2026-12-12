@@ -135,6 +135,48 @@ class _StoryBodyState extends ConsumerState<StoryBody> {
       ? _detail.story.body
       : _detail.story.translations?[_language] ?? _detail.story.body;
 
+  /// Moderators add the story's text in another language, so it can be
+  /// narrated in that language too.
+  Future<void> _editTranslation() async {
+    final story = _detail.story;
+    final result = await showDialog<({String language, String text})>(
+      context: context,
+      builder: (_) => _TranslationDialog(story: story),
+    );
+    if (result == null || !mounted) return;
+    try {
+      final updated = await client.moderation.setTranslation(
+        story.id!,
+        result.language,
+        result.text,
+      );
+      if (!mounted) return;
+      setState(() {
+        _updated = _detail.copyWith(story: updated);
+        if (updated.translations?[_language] == null &&
+            _language != updated.language) {
+          _language = updated.language;
+        }
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            result.text.trim().isEmpty
+                ? 'Translation removed.'
+                : 'Saved. Narration in ${languageName(result.language)} '
+                      'is being prepared.',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(friendlyError(e))));
+      }
+    }
+  }
+
   Future<void> _toggleConfirm() async {
     if (!await ensureSignedIn(context, reason: 'to confirm stories')) return;
     setState(() => _confirming = true);
@@ -261,6 +303,104 @@ class _StoryBodyState extends ConsumerState<StoryBody> {
                 ? 'YOU CONFIRMED THIS'
                 : 'I KNOW THIS IS TRUE',
           ),
+        ),
+        if (ref.watch(isModeratorProvider).value ?? false) ...[
+          const SizedBox(height: 12),
+          TextButton.icon(
+            onPressed: _editTranslation,
+            icon: const Icon(Icons.translate, size: 18),
+            label: const Text('ADD OR EDIT A TRANSLATION'),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Choose a language and write (or clear) the story's text in it.
+class _TranslationDialog extends StatefulWidget {
+  const _TranslationDialog({required this.story});
+  final Story story;
+
+  @override
+  State<_TranslationDialog> createState() => _TranslationDialogState();
+}
+
+class _TranslationDialogState extends State<_TranslationDialog> {
+  late final List<String> _languages = [
+    for (final l in voiceLanguages.keys)
+      if (l != widget.story.language) l,
+  ];
+  late String _language = _languages.firstWhere(
+    (l) => widget.story.translations?[l] == null,
+    orElse: () => _languages.first,
+  );
+  late final _text = TextEditingController(
+    text: widget.story.translations?[_language] ?? '',
+  );
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: FnColors.paper,
+      shape: const RoundedRectangleBorder(),
+      title: const Text('Translation'),
+      content: SizedBox(
+        width: 480,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: _language,
+              decoration: const InputDecoration(labelText: 'Language'),
+              items: [
+                for (final l in _languages)
+                  DropdownMenuItem(
+                    value: l,
+                    child: Text(
+                      widget.story.translations?[l] == null
+                          ? languageName(l)
+                          : '${languageName(l)} ✓',
+                    ),
+                  ),
+              ],
+              onChanged: (l) => setState(() {
+                _language = l ?? _language;
+                _text.text = widget.story.translations?[_language] ?? '';
+              }),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _text,
+              minLines: 5,
+              maxLines: 12,
+              maxLength: 6000,
+              decoration: const InputDecoration(
+                hintText:
+                    'The whole story in this language. Leave empty '
+                    'to remove the translation.',
+                border: OutlineInputBorder(borderRadius: BorderRadius.zero),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('CANCEL'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).pop((language: _language, text: _text.text)),
+          child: const Text('SAVE'),
         ),
       ],
     );
