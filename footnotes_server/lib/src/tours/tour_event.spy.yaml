@@ -1,0 +1,13 @@
+### The state of a tour, sent to every phone in it (F8).
+class: TourEvent
+fields:
+  code: String
+  ### Zero-based index of the current stop.
+  stopIndex: int
+  stopCount: int
+  storyId: int
+  title: String
+  placeName: String
+  active: bool
+  ### True for the phone that created the tour.
+  isGuide: bool

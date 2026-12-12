@@ -1,0 +1,15 @@
+### A guided group tour (F8). The guide moves everyone to the next stop.
+class: TourSession
+table: tour_session
+serverOnly: true
+fields:
+  code: String
+  guideId: UuidValue
+  storyIds: List<int>
+  currentIndex: int, default=0
+  active: bool, default=true
+  createdAt: DateTime, default=now
+indexes:
+  tour_session_code_idx:
+    fields: code
+    unique: true
