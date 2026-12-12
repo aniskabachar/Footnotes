@@ -69,11 +69,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       }
     });
 
-    final pins = <_Pin>[
-      for (final (i, s)
-          in (stories.value ?? const <StorySummary>[])
-              .where((s) => era == null || s.era == era)
-              .indexed)
+    // Numbered over all nearby stories, so a footnote keeps its number
+    // when the era filter hides others.
+    final allPins = <_Pin>[
+      for (final (i, s) in (stories.value ?? const <StorySummary>[]).indexed)
         _Pin(
           i + 1,
           s,
@@ -82,7 +81,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               : metersBetween(position, LatLng(s.latitude, s.longitude)),
         ),
     ];
-    _announceUnlocks(pins);
+    final pins = [
+      for (final pin in allPins)
+        if (era == null || pin.story.era == era) pin,
+    ];
+    // Only once the stories and the position are both known, so arriving
+    // on the map does not announce what was already in range.
+    if (stories.hasValue && position != null) _announceUnlocks(allPins);
 
     if (location.mode == LocationMode.undecided) {
       return const Scaffold(body: LocationIntro());
@@ -283,6 +288,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 
   void _open(_Pin pin) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StoryScreen(storyId: pin.story.id, number: pin.number),
@@ -311,6 +317,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
+            // Close by itself even though it has an action.
+            persist: false,
             content: Text(
               'Unlocked ${superscript(pin.number)} ${pin.story.title}',
             ),
