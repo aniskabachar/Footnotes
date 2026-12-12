@@ -33,19 +33,22 @@ void main() {
       member = signedIn(sessionBuilder, bobId);
     });
 
-    test('when signed out then creating a tour needs sign-in', () {
-      expect(
+    test('when signed out then creating a tour needs sign-in', () async {
+      await expectLater(
         endpoints.tour.create(sessionBuilder, [first.id!]),
         throwsFootnotes('signInRequired'),
       );
     });
 
-    test('when a stop is not approved then the tour is refused', () {
-      expect(
+    test('when a stop is not approved then the tour is refused', () async {
+      await expectLater(
         endpoints.tour.create(guide, [first.id!, pending.id!]),
         throwsFootnotes('notFound'),
       );
-      expect(endpoints.tour.create(guide, []), throwsFootnotes('invalidInput'));
+      await expectLater(
+        endpoints.tour.create(guide, []),
+        throwsFootnotes('invalidInput'),
+      );
     });
 
     test(
@@ -77,7 +80,10 @@ void main() {
           second.id!,
         ])).code;
 
-        expect(endpoints.tour.next(member, code), throwsFootnotes('forbidden'));
+        await expectLater(
+          endpoints.tour.next(member, code),
+          throwsFootnotes('forbidden'),
+        );
 
         final moved = await endpoints.tour.next(guide, code);
         expect(moved.stopIndex, 1);
@@ -95,7 +101,7 @@ void main() {
       () async {
         final code = (await endpoints.tour.create(guide, [first.id!])).code;
 
-        expect(
+        await expectLater(
           endpoints.story.getStory(member, first.id!, groupLat, testLng, null),
           throwsFootnotes('locked'),
         );
@@ -107,7 +113,7 @@ void main() {
           code,
         );
         expect(detail.story.title, 'First');
-        expect(
+        await expectLater(
           endpoints.story.getStory(member, second.id!, groupLat, testLng, code),
           throwsFootnotes('locked'),
         );
@@ -121,7 +127,10 @@ void main() {
 
         final ended = await endpoints.tour.end(guide, code);
         expect(ended.active, isFalse);
-        expect(endpoints.tour.join(member, code), throwsFootnotes('notFound'));
+        await expectLater(
+          endpoints.tour.join(member, code),
+          throwsFootnotes('notFound'),
+        );
       },
     );
 
@@ -137,8 +146,8 @@ void main() {
       expect(event.isGuide, isFalse);
     });
 
-    test('when joining an unknown code then it is not found', () {
-      expect(
+    test('when joining an unknown code then it is not found', () async {
+      await expectLater(
         endpoints.tour.join(member, 'ZZZZZZ'),
         throwsFootnotes('notFound'),
       );

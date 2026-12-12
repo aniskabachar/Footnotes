@@ -23,26 +23,29 @@ void main() {
       moderator = signedIn(sessionBuilder, moderatorId, moderator: true);
     });
 
-    test('when signed out then the review queue asks to sign in', () {
-      expect(
+    test('when signed out then the review queue asks to sign in', () async {
+      await expectLater(
         endpoints.moderation.pending(sessionBuilder),
         throwsFootnotes('signInRequired'),
       );
     });
 
-    test('when signed in without moderator rights then it is forbidden', () {
-      expect(
-        endpoints.moderation.pending(signedIn(sessionBuilder, aliceId)),
-        throwsFootnotes('forbidden'),
-      );
-      expect(
-        endpoints.moderation.approve(
-          signedIn(sessionBuilder, aliceId),
-          pending.id!,
-        ),
-        throwsFootnotes('forbidden'),
-      );
-    });
+    test(
+      'when signed in without moderator rights then it is forbidden',
+      () async {
+        await expectLater(
+          endpoints.moderation.pending(signedIn(sessionBuilder, aliceId)),
+          throwsFootnotes('forbidden'),
+        );
+        await expectLater(
+          endpoints.moderation.approve(
+            signedIn(sessionBuilder, aliceId),
+            pending.id!,
+          ),
+          throwsFootnotes('forbidden'),
+        );
+      },
+    );
 
     test('when checking rights then only the moderator is one', () async {
       expect(await endpoints.moderation.isModerator(sessionBuilder), isFalse);
@@ -96,8 +99,8 @@ void main() {
       expect(nearby.map((s) => s.id), [approved.id]);
     });
 
-    test('when approving an unknown story then it is not found', () {
-      expect(
+    test('when approving an unknown story then it is not found', () async {
+      await expectLater(
         endpoints.moderation.approve(moderator, 999999),
         throwsFootnotes('notFound'),
       );
@@ -124,8 +127,8 @@ void main() {
     test(
       'when translating into the story language or an unsupported one then '
       'it is refused',
-      () {
-        expect(
+      () async {
+        await expectLater(
           endpoints.moderation.setTranslation(
             moderator,
             approved.id!,
@@ -134,7 +137,7 @@ void main() {
           ),
           throwsFootnotes('invalidInput'),
         );
-        expect(
+        await expectLater(
           endpoints.moderation.setTranslation(
             moderator,
             approved.id!,
@@ -148,8 +151,8 @@ void main() {
 
     test(
       'when preparing narrations without a voice key then it says so',
-      () {
-        expect(
+      () async {
+        await expectLater(
           endpoints.moderation.prepareAllNarrations(moderator),
           throwsFootnotes('voiceUnavailable'),
         );

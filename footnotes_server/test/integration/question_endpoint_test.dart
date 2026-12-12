@@ -5,15 +5,15 @@ import 'test_tools/serverpod_test_tools.dart';
 
 void main() {
   withServerpod('Given question pins', (sessionBuilder, endpoints) {
-    test('when signed out then asking needs sign-in', () {
-      expect(
+    test('when signed out then asking needs sign-in', () async {
+      await expectLater(
         endpoints.question.ask(sessionBuilder, testLat, testLng, 'What?'),
         throwsFootnotes('signInRequired'),
       );
     });
 
-    test('when asking an empty question then it is refused', () {
-      expect(
+    test('when asking an empty question then it is refused', () async {
+      await expectLater(
         endpoints.question.ask(
           signedIn(sessionBuilder, aliceId),
           testLat,
@@ -64,8 +64,8 @@ void main() {
       },
     );
 
-    test('when answering an unknown question then it is not found', () {
-      expect(
+    test('when answering an unknown question then it is not found', () async {
+      await expectLater(
         endpoints.question.answer(
           signedIn(sessionBuilder, bobId),
           999999,

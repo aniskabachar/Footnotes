@@ -28,8 +28,8 @@ void main() {
 
     setUp(() => alice = signedIn(sessionBuilder, aliceId));
 
-    test('when signed out then uploads need sign-in', () {
-      expect(
+    test('when signed out then uploads need sign-in', () async {
+      await expectLater(
         endpoints.contribute.uploadTicket(
           sessionBuilder,
           'storyAudio',
@@ -40,25 +40,28 @@ void main() {
       );
     });
 
-    test('when asking for a wrong kind, type or size then it is refused', () {
-      expect(
-        endpoints.contribute.uploadTicket(alice, 'video', 'mp4', 1000),
-        throwsFootnotes('invalidInput'),
-      );
-      expect(
-        endpoints.contribute.uploadTicket(alice, 'storyAudio', 'exe', 1000),
-        throwsFootnotes('invalidInput'),
-      );
-      expect(
-        endpoints.contribute.uploadTicket(
-          alice,
-          'thenPhoto',
-          'jpg',
-          50 * 1024 * 1024,
-        ),
-        throwsFootnotes('invalidInput'),
-      );
-    });
+    test(
+      'when asking for a wrong kind, type or size then it is refused',
+      () async {
+        await expectLater(
+          endpoints.contribute.uploadTicket(alice, 'video', 'mp4', 1000),
+          throwsFootnotes('invalidInput'),
+        );
+        await expectLater(
+          endpoints.contribute.uploadTicket(alice, 'storyAudio', 'exe', 1000),
+          throwsFootnotes('invalidInput'),
+        );
+        await expectLater(
+          endpoints.contribute.uploadTicket(
+            alice,
+            'thenPhoto',
+            'jpg',
+            50 * 1024 * 1024,
+          ),
+          throwsFootnotes('invalidInput'),
+        );
+      },
+    );
 
     test('when asking for an upload then it goes to her own folder', () async {
       final ticket = await endpoints.contribute.uploadTicket(
@@ -100,29 +103,32 @@ void main() {
       final path = 'contributions/$bobId/abc-permissionAudio.wav';
       await storeTestFile(sessionBuilder, path);
 
-      expect(
+      await expectLater(
         endpoints.contribute.submit(alice, _draft(permissionAudioPath: path)),
         throwsFootnotes('forbidden'),
       );
     });
 
-    test('when the permission clip was never uploaded then it is refused', () {
-      expect(
-        endpoints.contribute.submit(
-          alice,
-          _draft(
-            permissionAudioPath: 'contributions/$aliceId/missing.wav',
+    test(
+      'when the permission clip was never uploaded then it is refused',
+      () async {
+        await expectLater(
+          endpoints.contribute.submit(
+            alice,
+            _draft(
+              permissionAudioPath: 'contributions/$aliceId/missing.wav',
+            ),
           ),
-        ),
-        throwsFootnotes('invalidInput'),
-      );
-    });
+          throwsFootnotes('invalidInput'),
+        );
+      },
+    );
 
     test('when transcribing without a voice key then it says so', () async {
       final path = 'contributions/$aliceId/abc-storyAudio.wav';
       await storeTestFile(sessionBuilder, path);
 
-      expect(
+      await expectLater(
         endpoints.contribute.transcribe(alice, path, 'hi-IN'),
         throwsFootnotes('voiceUnavailable'),
       );

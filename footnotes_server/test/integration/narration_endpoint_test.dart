@@ -46,8 +46,8 @@ void main() {
       },
     );
 
-    test('when asking for a language without text then it says so', () {
-      expect(
+    test('when asking for a language without text then it says so', () async {
+      await expectLater(
         endpoints.narration.getNarration(
           sessionBuilder,
           story.id!,
@@ -60,8 +60,8 @@ void main() {
       );
     });
 
-    test('when listening from far away then the story is locked', () {
-      expect(
+    test('when listening from far away then the story is locked', () async {
+      await expectLater(
         endpoints.narration.getNarration(
           sessionBuilder,
           story.id!,
