@@ -1,0 +1,16 @@
+### Cached text-to-speech audio for one story in one language (F3).
+class: Narration
+table: narration
+serverOnly: true
+fields:
+  storyId: int
+  language: String
+  ### Hash of the narrated text, so edited text is narrated again.
+  textHash: String
+  ### Path in the public file storage.
+  audioPath: String
+  createdAt: DateTime, default=now
+indexes:
+  narration_story_language_idx:
+    fields: storyId, language
+    unique: true
