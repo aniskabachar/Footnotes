@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:serverpod/serverpod.dart';
 
+import '../common/passwords.dart';
 import 'text_chunks.dart';
 
 /// A Gnani call that failed. [message] is safe to log, never contains the key.
@@ -54,7 +54,7 @@ class GnaniClient {
   final _http = http.Client();
   Future<void> _queue = Future.value();
 
-  String? get _apiKey => Serverpod.instance.getPassword('gnaniApiKey');
+  String? get _apiKey => serverPassword('gnaniApiKey');
 
   bool get isConfigured => (_apiKey ?? '').trim().isNotEmpty;
 

@@ -3,6 +3,7 @@ import 'package:serverpod_auth_idp_server/core.dart';
 
 import '../generated/protocol.dart';
 import '../stories/geo.dart';
+import 'passwords.dart';
 
 /// The signed-in user's id, or a `signInRequired` error.
 UuidValue requireUserId(Session session) {
@@ -24,7 +25,7 @@ Future<bool> isModerator(Session session) async {
   final auth = session.authenticated;
   if (auth == null) return false;
   if (auth.scopes.contains(Scope.admin)) return true;
-  final moderators = (Serverpod.instance.getPassword('adminEmails') ?? '')
+  final moderators = (serverPassword('adminEmails') ?? '')
       .split(',')
       .map((e) => e.trim().toLowerCase())
       .where((e) => e.isNotEmpty)
