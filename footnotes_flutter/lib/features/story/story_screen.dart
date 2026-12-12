@@ -163,8 +163,7 @@ class _StoryBodyState extends ConsumerState<StoryBody> {
           content: Text(
             result.text.trim().isEmpty
                 ? 'Translation removed.'
-                : 'Saved. Narration in ${languageName(result.language)} '
-                      'is being prepared.',
+                : '${languageName(result.language)} translation saved.',
           ),
         ),
       );
