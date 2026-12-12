@@ -18,10 +18,12 @@ UuidValue requireUserId(Session session) {
 
 /// Whether the caller is a moderator. Moderators are listed by email in the
 /// `adminEmails` password (comma separated), so no code change or database
-/// edit is needed to add one.
+/// edit is needed to add one. Accounts with the admin scope are moderators
+/// too.
 Future<bool> isModerator(Session session) async {
   final auth = session.authenticated;
   if (auth == null) return false;
+  if (auth.scopes.contains(Scope.admin)) return true;
   final moderators = (Serverpod.instance.getPassword('adminEmails') ?? '')
       .split(',')
       .map((e) => e.trim().toLowerCase())
