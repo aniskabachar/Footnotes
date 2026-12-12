@@ -1,0 +1,19 @@
+### A new oral-history story from a signed-in user (F4). Paths come from
+### UploadTicket.
+class: StoryDraft
+fields:
+  title: String
+  body: String
+  language: String
+  placeName: String
+  latitude: double
+  longitude: double
+  era: Era
+  sourceType: SourceType
+  sourceDetail: String
+  permissionFrom: String
+  ### Required: the recorded permission clip.
+  permissionAudioPath: String
+  originalAudioPath: String?
+  thenPhotoPath: String?
+  nowPhotoPath: String?
