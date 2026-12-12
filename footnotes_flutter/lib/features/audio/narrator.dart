@@ -6,6 +6,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../client.dart';
 import '../../core/config.dart';
+import '../../core/labels.dart';
 import '../location/location_controller.dart';
 
 enum NarratorPhase { idle, loading, playing }
@@ -111,6 +112,17 @@ class Narrator extends Notifier<NarratorState> {
     await _speakOnDevice(storyId, language, text, request);
   }
 
+  /// Browsers load their voice list a moment after the page opens, so a
+  /// story read aloud straight away would find no voice. Waits up to two
+  /// seconds for the list.
+  Future<void> _voicesLoaded() async {
+    for (var i = 0; i < 20; i++) {
+      final voices = await _tts.getVoices;
+      if (voices is List && voices.isNotEmpty) return;
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+
   Future<void> _speakOnDevice(
     int storyId,
     String language,
@@ -118,19 +130,29 @@ class Narrator extends Notifier<NarratorState> {
     int request,
   ) async {
     try {
-      final available = await _tts.isLanguageAvailable(language);
+      // Prefer a voice for the exact language (en-IN), else any voice of
+      // the same language (en-US reading an en-IN story is fine).
+      await _voicesLoaded();
       if (request != _request) return;
-      if (available == false) {
+      var voiceLanguage = language;
+      if (await _tts.isLanguageAvailable(language) == false) {
+        final base = language.split('-').first;
+        voiceLanguage = await _tts.isLanguageAvailable(base) == true
+            ? base
+            : '';
+      }
+      if (request != _request) return;
+      if (voiceLanguage.isEmpty) {
         state = NarratorState(
           storyId: storyId,
           language: language,
           message:
-              'This device has no voice for that language, and online '
-              'narration is not available right now.',
+              'This device has no ${languageName(language)} voice, and '
+              'online narration is not available right now.',
         );
         return;
       }
-      await _tts.setLanguage(language);
+      await _tts.setLanguage(voiceLanguage);
       await _tts.setSpeechRate(0.5);
       state = NarratorState(
         phase: NarratorPhase.playing,
