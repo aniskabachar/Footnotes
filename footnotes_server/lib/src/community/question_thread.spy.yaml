@@ -1,0 +1,6 @@
+### A question with its answers, for the map (F7).
+class: QuestionThread
+fields:
+  question: Question
+  answers: List<Answer>
+  distanceMeters: double

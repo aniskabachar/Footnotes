@@ -1,0 +1,11 @@
+### A reply to a Question (F7).
+class: Answer
+table: answer
+fields:
+  questionId: int
+  text: String
+  authorId: UuidValue?, scope=serverOnly
+  createdAt: DateTime, default=now
+indexes:
+  answer_question_idx:
+    fields: questionId

@@ -1,0 +1,11 @@
+### "I know this is true": one per user per story (F6).
+class: Confirmation
+table: confirmation
+fields:
+  storyId: int
+  userId: UuidValue?, scope=serverOnly
+  createdAt: DateTime, default=now
+indexes:
+  confirmation_story_user_idx:
+    fields: storyId, userId
+    unique: true

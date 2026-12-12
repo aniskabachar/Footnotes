@@ -1,0 +1,12 @@
+### "What was this building?" pinned to a spot (F7).
+class: Question
+table: question
+fields:
+  latitude: double
+  longitude: double
+  text: String
+  authorId: UuidValue?, scope=serverOnly
+  createdAt: DateTime, default=now
+indexes:
+  question_location_idx:
+    fields: latitude, longitude
