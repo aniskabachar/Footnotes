@@ -1,0 +1,60 @@
+{
+  "_note": "Placeholder pins for local development only. The server never loads these in staging or production, and deletes them there. They contain no real history.",
+  "stories": [
+    {
+      "key": "sample-1",
+      "title": "[Sample] Story pin 1",
+      "body": "This is a sample story so you can try the map before real content is added. Add real, sourced stories to web/seed/stories_seed.json.",
+      "language": "en-IN",
+      "placeName": "Sample place 1",
+      "latitude": 28.6129,
+      "longitude": 77.2295,
+      "era": "colonial",
+      "sourceType": "archive",
+      "sourceDetail": "Sample data, not a real source",
+      "permissionFrom": "Sample data",
+      "translations": {
+        "hi-IN": "यह एक नमूना कहानी है, ताकि असली सामग्री जोड़ने से पहले आप नक्शा आज़मा सकें।"
+      }
+    },
+    {
+      "key": "sample-2",
+      "title": "[Sample] Story pin 2",
+      "body": "This is a sample story so you can try the map before real content is added. Add real, sourced stories to web/seed/stories_seed.json.",
+      "language": "en-IN",
+      "placeName": "Sample place 2",
+      "latitude": 28.6143,
+      "longitude": 77.228,
+      "era": "postIndependence",
+      "sourceType": "eyewitness",
+      "sourceDetail": "Sample data, not a real source",
+      "permissionFrom": "Sample data"
+    },
+    {
+      "key": "sample-3",
+      "title": "[Sample] Story pin 3",
+      "body": "This is a sample story so you can try the map before real content is added. Add real, sourced stories to web/seed/stories_seed.json.",
+      "language": "en-IN",
+      "placeName": "Sample place 3",
+      "latitude": 28.611,
+      "longitude": 77.232,
+      "era": "before1800",
+      "sourceType": "book",
+      "sourceDetail": "Sample data, not a real source",
+      "permissionFrom": "Sample data"
+    },
+    {
+      "key": "sample-4",
+      "title": "[Sample] Story pin 4",
+      "body": "This is a sample story so you can try the map before real content is added. Add real, sourced stories to web/seed/stories_seed.json.",
+      "language": "en-IN",
+      "placeName": "Sample place 4",
+      "latitude": 28.6155,
+      "longitude": 77.2335,
+      "era": "modern",
+      "sourceType": "familyMemory",
+      "sourceDetail": "Sample data, not a real source",
+      "permissionFrom": "Sample data"
+    }
+  ]
+}

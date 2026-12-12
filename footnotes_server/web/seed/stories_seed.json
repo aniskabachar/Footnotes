@@ -1,0 +1,42 @@
+{
+  "_howTo": "One object per real story. Entries that still contain REPLACE anywhere are skipped by the server. key: unique, never change it once set (lowercase-with-dashes, must NOT start with 'sample-'). era: before1800 | colonial | postIndependence | modern. sourceType: archive | eyewitness | familyMemory | book | news | website. latitude/longitude: right-click the spot in Google Maps or OpenStreetMap. Photos and audio: put the file in footnotes_server/web/static/media/ and write just the file name, or give a full https:// URL. Restart the server after editing to load changes. translations (optional): human translations of body, keyed by language code, e.g. {\"hi-IN\": \"...\", \"te-IN\": \"...\"}. Narration is offered in the story's own language plus each translation. Supported voice languages: bn-IN, en-IN, gu-IN, hi-IN, kn-IN, ml-IN, mr-IN, pa-IN, ta-IN, te-IN.",
+  "stories": [
+    {
+      "key": "REPLACE-unique-key",
+      "title": "REPLACE: short title",
+      "body": "REPLACE: 80-200 words, the story as you would tell it to a visitor",
+      "language": "en-IN",
+      "placeName": "REPLACE: e.g. Main gate, library building",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "era": "colonial",
+      "sourceType": "archive",
+      "sourceDetail": "REPLACE: e.g. book title + page, archive file number, URL",
+      "permissionFrom": "REPLACE: who allowed it to be shared, or 'Public domain'",
+      "thenPhoto": "REPLACE_or_null.jpg",
+      "nowPhoto": "REPLACE_or_null.jpg",
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "REPLACE: Hindi translation of body, or delete this line"
+      }
+    },
+    {
+      "key": "REPLACE-oral-history-key",
+      "title": "REPLACE: oral history example",
+      "body": "REPLACE: transcript of what the speaker said",
+      "language": "hi-IN",
+      "placeName": "REPLACE",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "era": "postIndependence",
+      "sourceType": "eyewitness",
+      "sourceDetail": "REPLACE: speaker's name, age, how they know the place",
+      "permissionFrom": "REPLACE: speaker's name",
+      "thenPhoto": null,
+      "nowPhoto": "REPLACE_or_null.jpg",
+      "originalAudio": "REPLACE_story_clip.m4a",
+      "permissionAudio": "REPLACE_permission_clip.m4a"
+    }
+  ]
+}
