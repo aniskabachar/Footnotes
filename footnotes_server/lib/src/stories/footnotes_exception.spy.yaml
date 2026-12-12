@@ -1,0 +1,6 @@
+### An error the app can show to the user.
+exception: FootnotesException
+fields:
+  ### Machine-readable reason, e.g. notFound, locked, invalidLocation.
+  code: String
+  message: String

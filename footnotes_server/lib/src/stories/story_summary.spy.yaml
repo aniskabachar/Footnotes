@@ -1,0 +1,18 @@
+### What the map needs for one pin. Locked stories hide their content.
+class: StorySummary
+fields:
+  id: int
+  title: String
+  placeName: String
+  latitude: double
+  longitude: double
+  era: Era
+  sourceType: SourceType
+  ### Distance from the caller, in meters.
+  distanceMeters: double
+  ### True while the caller is farther away than the unlock radius.
+  locked: bool
+  hasThenAndNow: bool
+  hasOriginalAudio: bool
+  ### How many signed-in users confirmed the story (F6).
+  confirmations: int

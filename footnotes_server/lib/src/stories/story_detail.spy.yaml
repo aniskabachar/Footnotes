@@ -1,0 +1,8 @@
+### A full story plus its community signals, for the story page.
+class: StoryDetail
+fields:
+  story: Story
+  ### How many signed-in users confirmed the story (F6).
+  confirmations: int
+  ### Whether the caller confirmed it. Always false when signed out.
+  confirmedByMe: bool
