@@ -12,7 +12,6 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:footnotes_server/src/generated/protocol.dart' as _inhz4pl2;
 import 'package:serverpod/serverpod.dart' as _is;
-
 import '../community/answer.dart' as _i17m3mn8;
 import '../community/question.dart' as _ieoqlcmn;
 

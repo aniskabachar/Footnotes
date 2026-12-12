@@ -11,7 +11,6 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
-
 import 'package:footnotes_server/src/generated/protocol.dart' as _inhz4pl2;
 import 'package:serverpod/serverpod.dart' as _is;
 

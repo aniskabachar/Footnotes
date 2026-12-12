@@ -27,6 +27,8 @@ moderation:
   - pending:
   - approve:
   - reject:
+  - setTranslation:
+  - prepareAllNarrations:
 story:
   - nearby:
   - getStory:

@@ -481,8 +481,9 @@ class EndpointContribute extends _isc.EndpointRef {
       );
 }
 
-/// Approving or rejecting submitted stories (F4). Moderators are the emails
-/// in the `adminEmails` password.
+/// Approving or rejecting submitted stories (F4) and adding translations.
+/// Moderators are the emails in the `adminEmails` password, or accounts
+/// with the admin scope.
 /// {@category Endpoint}
 class EndpointModeration extends _isc.EndpointRef {
   EndpointModeration(_isc.EndpointCaller caller) : super(caller);
@@ -505,6 +506,7 @@ class EndpointModeration extends _isc.EndpointRef {
         {},
       );
 
+  /// Puts the story on the map and starts preparing its narrations.
   _ida.Future<void> approve(int storyId) => caller.callServerEndpoint<void>(
     'moderation',
     'approve',
@@ -515,6 +517,33 @@ class EndpointModeration extends _isc.EndpointRef {
     'moderation',
     'reject',
     {'storyId': storyId},
+  );
+
+  /// Sets the story's text in [language] (one Gnani speaks, other than the
+  /// story's own). Empty [text] removes the translation. Returns the
+  /// updated story; its narration in [language] is prepared in the
+  /// background.
+  _ida.Future<_i08uoyfg.Story> setTranslation(
+    int storyId,
+    String language,
+    String text,
+  ) => caller.callServerEndpoint<_i08uoyfg.Story>(
+    'moderation',
+    'setTranslation',
+    {
+      'storyId': storyId,
+      'language': language,
+      'text': text,
+    },
+  );
+
+  /// Prepares narrations of every approved story in all its languages, in
+  /// the background, so listeners never wait. Returns how many stories were
+  /// queued.
+  _ida.Future<int> prepareAllNarrations() => caller.callServerEndpoint<int>(
+    'moderation',
+    'prepareAllNarrations',
+    {},
   );
 }
 
@@ -655,8 +684,7 @@ class EndpointTour extends _isc.EndpointRef {
 }
 
 /// Story narration in the listener's language (F3), spoken by Gnani and
-/// cached in public file storage, so each (story, language, text) is only
-/// synthesized once and the demo never waits on a live API twice.
+/// cached in public file storage (see `narrations.dart`).
 /// {@category Endpoint}
 class EndpointNarration extends _isc.EndpointRef {
   EndpointNarration(_isc.EndpointCaller caller) : super(caller);

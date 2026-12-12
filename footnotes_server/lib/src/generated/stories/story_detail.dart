@@ -12,7 +12,6 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:footnotes_server/src/generated/protocol.dart' as _inhz4pl2;
 import 'package:serverpod/serverpod.dart' as _is;
-
 import '../stories/story.dart' as _ivx9ak4z;
 
 /// A full story plus its community signals, for the story page.

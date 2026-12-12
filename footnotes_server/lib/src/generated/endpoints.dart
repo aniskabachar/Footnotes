@@ -18,7 +18,6 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
-
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../community/question_endpoint.dart' as _irzy88eu;
@@ -637,6 +636,49 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         params['storyId'],
                       ),
+        ),
+        'setTranslation': _is.MethodConnector(
+          name: 'setTranslation',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'language': _is.ParameterDescription(
+              name: 'language',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'text': _is.ParameterDescription(
+              name: 'text',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _iutx2arc.ModerationEndpoint)
+                      .setTranslation(
+                        session,
+                        params['storyId'],
+                        params['language'],
+                        params['text'],
+                      ),
+        ),
+        'prepareAllNarrations': _is.MethodConnector(
+          name: 'prepareAllNarrations',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _iutx2arc.ModerationEndpoint)
+                      .prepareAllNarrations(session),
         ),
       },
     );

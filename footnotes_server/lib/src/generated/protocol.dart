@@ -22,7 +22,6 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
-
 import 'community/answer.dart' as _i8f87p4k;
 import 'community/confirmation.dart' as _ioo3oi5w;
 import 'community/question.dart' as _iqlxevjc;
