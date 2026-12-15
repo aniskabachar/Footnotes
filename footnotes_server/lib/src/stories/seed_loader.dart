@@ -30,10 +30,10 @@ class SeedLoader {
     Uri(path: 'web/seed/sample_stories.json').toFilePath(),
   );
 
-  Future<void> run() async {
-    var loaded = await _loadFile(_seedFile);
+  Future<List<Story>> run() async {
+    final loaded = [...await _loadFile(_seedFile)];
     if (runMode == ServerpodRunMode.development) {
-      loaded += await _loadFile(_sampleFile);
+      loaded.addAll(await _loadFile(_sampleFile));
     } else {
       // Samples must never reach staging or production.
       await Story.db.deleteWhere(
@@ -41,13 +41,14 @@ class SeedLoader {
         where: (t) => t.seedKey.like('sample-%'),
       );
     }
-    session.log('Seed loader: $loaded stories loaded or updated.');
+    session.log('Seed loader: ${loaded.length} stories loaded or updated.');
+    return loaded;
   }
 
-  Future<int> _loadFile(File file) async {
+  Future<List<Story>> _loadFile(File file) async {
     if (!file.existsSync()) {
       session.log('Seed loader: ${file.path} not found, skipping.');
-      return 0;
+      return const [];
     }
     final Map<String, dynamic> json;
     try {
@@ -57,18 +58,17 @@ class SeedLoader {
         'Seed loader: ${file.path} is not valid JSON: ${e.message}',
         level: LogLevel.error,
       );
-      return 0;
+      return const [];
     }
 
-    var count = 0;
+    final saved = <Story>[];
     for (final entry in (json['stories'] as List? ?? const [])) {
       if (entry is! Map<String, dynamic>) continue;
       final story = _parse(entry, file.path);
       if (story == null) continue;
-      await _upsert(story);
-      count++;
+      saved.add(await _upsert(story));
     }
-    return count;
+    return saved;
   }
 
   /// Turns one JSON entry into a [Story], or null (with a log line) when the
@@ -152,15 +152,15 @@ class SeedLoader {
     );
   }
 
-  Future<void> _upsert(Story story) async {
+  Future<Story> _upsert(Story story) async {
     final existing = await Story.db.findFirstRow(
       session,
       where: (t) => t.seedKey.equals(story.seedKey),
     );
     if (existing == null) {
-      await Story.db.insertRow(session, story);
+      return Story.db.insertRow(session, story);
     } else {
-      await Story.db.updateRow(
+      return Story.db.updateRow(
         session,
         story.copyWith(id: existing.id, createdAt: existing.createdAt),
       );

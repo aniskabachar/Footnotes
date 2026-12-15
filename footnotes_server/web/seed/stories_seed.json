@@ -1,42 +1,165 @@
 {
-  "_howTo": "One object per real story. Entries that still contain REPLACE anywhere are skipped by the server. key: unique, never change it once set (lowercase-with-dashes, must NOT start with 'sample-'). era: before1800 | colonial | postIndependence | modern. sourceType: archive | eyewitness | familyMemory | book | news | website. latitude/longitude: right-click the spot in Google Maps or OpenStreetMap. Photos and audio: put the file in footnotes_server/web/static/media/ and write just the file name, or give a full https:// URL. Restart the server after editing to load changes. translations (optional): human translations of body, keyed by language code, e.g. {\"hi-IN\": \"...\", \"te-IN\": \"...\"}. Narration is offered in the story's own language plus each translation. Supported voice languages: bn-IN, en-IN, gu-IN, hi-IN, kn-IN, ml-IN, mr-IN, pa-IN, ta-IN, te-IN.",
+  "_howTo": "One object per real story. Entries that still contain REPLACE anywhere are skipped by the server. key: unique, never change it once set (lowercase-with-dashes, must NOT start with 'sample-'). era: before1800 | colonial | postIndependence | modern. sourceType: archive | eyewitness | familyMemory | book | news | website. Photos and audio: put the file in footnotes_server/web/static/media/ and write just the file name, or give a full https:// URL. Restart the server after editing to load changes.",
   "stories": [
     {
-      "key": "REPLACE-unique-key",
-      "title": "REPLACE: short title",
-      "body": "REPLACE: 80-200 words, the story as you would tell it to a visitor",
+      "key": "india-gate-war-memorial",
+      "title": "India Gate: 70,000 Names in Sandstone",
+      "body": "Designed by Sir Edwin Lutyens, India Gate began as the All India War Memorial. Its foundation stone was laid on 10 February 1921, and it was unveiled on 12 February 1931. Standing along the eastern end of the Central Vista axis, the triumphal arch honours soldiers of the British Indian Army who died in the First World War and the Third Anglo-Afghan War. Its walls are inscribed with the names of thousands of servicemen who have no known grave. Over the decades the monument shifted from an imperial memorial to a civic landmark where New Delhi gathers at dusk.",
       "language": "en-IN",
-      "placeName": "REPLACE: e.g. Main gate, library building",
-      "latitude": 0.0,
-      "longitude": 0.0,
+      "placeName": "India Gate, Kartavya Path",
+      "latitude": 28.61278,
+      "longitude": 77.22917,
       "era": "colonial",
       "sourceType": "archive",
-      "sourceDetail": "REPLACE: e.g. book title + page, archive file number, URL",
-      "permissionFrom": "REPLACE: who allowed it to be shared, or 'Public domain'",
-      "thenPhoto": "REPLACE_or_null.jpg",
-      "nowPhoto": "REPLACE_or_null.jpg",
+      "sourceDetail": "Commonwealth War Graves Commission & Encyclopaedia Britannica — India Gate (All India War Memorial), laid 10 Feb 1921, unveiled 12 Feb 1931.",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
       "originalAudio": null,
       "permissionAudio": null,
       "translations": {
-        "hi-IN": "REPLACE: Hindi translation of body, or delete this line"
+        "hi-IN": "सर एडविन लुटियंस द्वारा डिज़ाइन किया गया इंडिया गेट मूल रूप से ऑल इंडिया वॉर मेमोरियल के रूप में शुरू हुआ था। इसकी आधारशिला 10 फरवरी 1921 को रखी गई थी और इसका अनावरण 12 फरवरी 1931 को हुआ। सेंट्रल विस्टा के पूर्वी छोर पर स्थित यह भव्य मेहराब प्रथम विश्व युद्ध और तीसरे आंग्ल-अफगान युद्ध में शहीद हुए ब्रिटिश भारतीय सेना के सैनिकों की स्मृति में बनाया गया था। इसकी दीवारों पर हज़ारों ऐसे सैनिकों के नाम खुदे हैं जिनकी कोई ज्ञात कब्र नहीं है। समय के साथ यह स्मारक दिल्ली के लोगों के एकत्र होने और श्रद्धांजलि देने के प्रमुख स्थल में बदल गया।"
       }
     },
     {
-      "key": "REPLACE-oral-history-key",
-      "title": "REPLACE: oral history example",
-      "body": "REPLACE: transcript of what the speaker said",
-      "language": "hi-IN",
-      "placeName": "REPLACE",
-      "latitude": 0.0,
-      "longitude": 0.0,
-      "era": "postIndependence",
-      "sourceType": "eyewitness",
-      "sourceDetail": "REPLACE: speaker's name, age, how they know the place",
-      "permissionFrom": "REPLACE: speaker's name",
+      "key": "india-gate-canopy-netaji",
+      "title": "The Empty Canopy That Waited 54 Years",
+      "body": "Just east of India Gate stands a red sandstone canopy designed by Edwin Lutyens to frame the axis of New Delhi. Until 1968, it housed a marble statue of King George V, erected after the monarch's death. After independence, the statue was removed in 1968 and shifted to Coronation Park in north Delhi, leaving the pavilion strikingly empty for more than five decades. That hollow silhouette became one of the city's most recognizable symbols of a republic deciding whom to remember. Today, the canopy holds the statue of Netaji Subhas Chandra Bose, turning an imperial plinth into a tribute to India's freedom struggle.",
+      "language": "en-IN",
+      "placeName": "The Canopy, India Gate Circle",
+      "latitude": 28.6128,
+      "longitude": 77.2311,
+      "era": "colonial",
+      "sourceType": "news",
+      "sourceDetail": "Wikipedia (Canopy, India Gate) & Hindustan Times archives on the 1968 removal of King George V's statue and installation of Netaji Subhas Chandra Bose's statue.",
+      "permissionFrom": "Public historical record",
       "thenPhoto": null,
-      "nowPhoto": "REPLACE_or_null.jpg",
-      "originalAudio": "REPLACE_story_clip.m4a",
-      "permissionAudio": "REPLACE_permission_clip.m4a"
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "इंडिया गेट के ठीक पूर्व में लाल बलुआ पत्थर से बनी एक छतरी है, जिसे एडविन लुटियंस ने नई दिल्ली के मुख्य अक्ष को सजाने के लिए डिज़ाइन किया था। 1968 तक इसके नीचे किंग जॉर्ज पंचम की संगमरमर की प्रतिमा लगी हुई थी। आज़ादी के बाद 1968 में वह प्रतिमा हटाकर उत्तरी दिल्ली के कोरोनेशन पार्क में भेज दी गई, जिसके बाद यह छतरी पाँच दशकों से अधिक समय तक खाली रही। आज इस छतरी के नीचे नेताजी सुभाष चंद्र बोस की प्रतिमा स्थापित है, जिसने एक औपनिवेशिक मंच को स्वतंत्रता संग्राम के सम्मान में बदल दिया।"
+      }
+    },
+    {
+      "key": "national-war-memorial-2019",
+      "title": "Four Concentric Circles of Remembrance",
+      "body": "Inaugurated in February 2019 inside the C-Hexagon at India Gate Circle, the National War Memorial honours soldiers of independent India who fell in post-1947 conflicts. Its layout radiates outward in four concentric rings: Amar Chakra (Circle of Immortality), Veerta Chakra (Circle of Bravery), Tyag Chakra (Circle of Sacrifice), and Rakshak Chakra (Circle of Protection). Each brick on the Tyag Chakra bears the name of a fallen soldier. In 1972, the Amar Jawan Jyoti flame was lit under India Gate after the 1971 war; later, that eternal flame was merged into the Amar Chakra here.",
+      "language": "en-IN",
+      "placeName": "National War Memorial, C-Hexagon",
+      "latitude": 28.612772,
+      "longitude": 77.233053,
+      "era": "modern",
+      "sourceType": "website",
+      "sourceDetail": "Wikipedia — National War Memorial (India), inaugurated February 2019, and Amar Jawan Jyoti (established 1972).",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "फरवरी 2019 में इंडिया गेट सर्कल के सी-हेक्सागन में उद्घाटित राष्ट्रीय युद्ध स्मारक, आज़ादी के बाद के संघर्षों में शहीद हुए भारतीय सैनिकों को समर्पित है। इसका डिज़ाइन चार संकेंद्रित वृत्तों में फैला है: अमर चक्र, वीरता चक्र, त्याग चक्र और रक्षक चक्र। त्याग चक्र की हर ईंट पर एक शहीद सैनिक का नाम अंकित है। 1971 के युद्ध के बाद 1972 में इंडिया गेट के नीचे अमर जवान ज्योति प्रज्वलित की गई थी, जिसे बाद में यहाँ अमर चक्र की ज्योति में विलय कर दिया गया।"
+      }
+    },
+    {
+      "key": "dhyan-chand-national-stadium",
+      "title": "Where Asia's First Games Began",
+      "body": "Walk past the east side of India Gate Circle and you reach Major Dhyan Chand National Stadium. It opened in 1933 as the Irwin Amphitheatre, built as a gift to Delhi from the Maharaja of Bhavnagar and designed by Anthony S. DeMillo. Ahead of independence's sporting debut, it was renamed the National Stadium and became the central venue for the inaugural 1st Asian Games, held from 4 to 11 March 1951. Eleven countries competed beneath its red-and-cream arches. In 2002, the stadium was renamed to honour field hockey legend Major Dhyan Chand.",
+      "language": "en-IN",
+      "placeName": "Major Dhyan Chand National Stadium",
+      "latitude": 28.6125,
+      "longitude": 77.23722,
+      "era": "postIndependence",
+      "sourceType": "website",
+      "sourceDetail": "Sports Authority of India & Wikipedia — Major Dhyan Chand National Stadium (1933) and 1951 Asian Games.",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "इंडिया गेट सर्कल के पूर्वी छोर से थोड़ा आगे मेजर ध्यानचंद नेशनल स्टेडियम है। यह 1933 में इर्विन एम्फीथियेटर के रूप में खुला था, जिसे भावनगर के महाराजा ने दिल्ली को उपहार में दिया था और एंथनी एस. डेमिलो ने डिज़ाइन किया था। 4 से 11 मार्च 1951 तक हुए पहले एशियाई खेलों (एशियाड) का यह मुख्य आयोजन स्थल था, जहाँ ग्यारह देशों के खिलाड़ियों ने हिस्सा लिया। 2002 में हॉकी के महान खिलाड़ी मेजर ध्यानचंद के सम्मान में इसका नाम उनके नाम पर रखा गया।"
+      }
+    },
+    {
+      "key": "national-museum-janpath",
+      "title": "A Museum Born in Rashtrapati Bhavan",
+      "body": "Today's National Museum sits at the corner of Janpath and Maulana Azad Road, but it began inside the state rooms of Rashtrapati Bhavan. On 15 August 1949—India's second Independence Day—the museum was formally inaugurated there after an exhibition of Indian art returned from London's Royal Academy. The response was so strong that planners decided to keep the collection together permanently. The foundation stone for the Janpath building was laid in May 1955, and the first phase opened on 18 December 1960, creating a public home for thousands of years of subcontinent history.",
+      "language": "en-IN",
+      "placeName": "National Museum, Janpath",
+      "latitude": 28.611811,
+      "longitude": 77.219261,
+      "era": "postIndependence",
+      "sourceType": "archive",
+      "sourceDetail": "National Museum, New Delhi (nationalmuseumindia.gov.in) — history of the museum's 1949 inauguration and 1960 building opening.",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "जनपथ और मौलाना आज़ाद रोड के कोने पर स्थित राष्ट्रीय संग्रहालय की शुरुआत राष्ट्रपति भवन के कमरों से हुई थी। 15 अगस्त 1949 को लंदन की रॉयल एकेडमी से लौटी भारतीय कला प्रदर्शनी के बाद इसका औपचारिक उद्घाटन वहाँ किया गया था। दर्शकों के उत्साह को देखते हुए इस संग्रह को स्थायी रूप से सुरक्षित रखने का निर्णय लिया गया। जनपथ स्थित वर्तमान भवन की आधारशिला मई 1955 में रखी गई और इसका पहला चरण 18 दिसंबर 1960 को आम जनता के लिए खुला।"
+      }
+    },
+    {
+      "key": "purana-qila-old-fort",
+      "title": "Purana Qila: Fort of Two Rivals",
+      "body": "Less than two kilometres east of India Gate rise the massive ramparts of Purana Qila, one of Delhi's oldest fort complexes. Excavations here have uncovered traces of habitation dating back to the Painted Grey Ware culture around 1000 BCE, and tradition links the mound to Indraprastha of the Mahabharata. The standing citadel took shape in the 16th century under two rival rulers: Mughal emperor Humayun founded his city Dinpanah around 1538, and Afghan ruler Sher Shah Suri expanded the fort as Shergarh after defeating Humayun in 1540, building until his death in 1545.",
+      "language": "en-IN",
+      "placeName": "Purana Qila (Old Fort)",
+      "latitude": 28.60944,
+      "longitude": 77.24417,
+      "era": "before1800",
+      "sourceType": "archive",
+      "sourceDetail": "Archaeological Survey of India summary & Wikipedia — Purana Qila (Dinpanah / Shergarh, 1538–1545).",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "इंडिया गेट से दो किलोमीटर से भी कम पूर्व में पुराना किला की विशाल प्राचीर खड़ी है, जो दिल्ली के सबसे पुराने किलों में से एक है। यहाँ हुई खुदाई से लगभग 1000 ईसा पूर्व की बस्तियों के प्रमाण मिले हैं और परंपरागत रूप से इसे महाभारत के इंद्रप्रस्थ से जोड़ा जाता है। आज दिखाई देने वाला किला 16वीं सदी में दो प्रतिद्वंद्वी शासकों के समय बना: मुगल सम्राट हुमायूँ ने लगभग 1538 में दीनपनाह की नींव रखी और 1540 में उन्हें हराने के बाद शेरशाह सूरी ने 1545 तक इसे शेरगढ़ के रूप में विस्तारित किया।"
+      }
+    },
+    {
+      "key": "samvidhan-sadan-old-parliament",
+      "title": "Samvidhan Sadan: The Circular Hall of the Republic",
+      "body": "Designed by Sir Edwin Lutyens and Sir Herbert Baker, this circular sandstone building began construction in 1921 as the Council House and was opened on 18 January 1927 by Viceroy Lord Irwin. Over the next century it witnessed the defining debates of modern India: it housed the Imperial Legislative Council, the Constituent Assembly that drafted the Constitution of India, and the Parliament of India until September 2023. When Parliament moved to the new building next door, this historic hall was named Samvidhan Sadan—Constitution House.",
+      "language": "en-IN",
+      "placeName": "Samvidhan Sadan (Old Parliament House)",
+      "latitude": 28.6172,
+      "longitude": 77.2081,
+      "era": "colonial",
+      "sourceType": "archive",
+      "sourceDetail": "Parliament of India (sansad.in) & Wikipedia — Samvidhan Sadan (Council House), opened 18 Jan 1927.",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "सर एडविन लुटियंस और सर हर्बर्ट बेकर द्वारा डिज़ाइन किया गया यह गोलाकार बलुआ पत्थर भवन 1921 में काउंसिल हाउस के रूप में बनना शुरू हुआ और 18 जनवरी 1927 को वायसराय लॉर्ड इर्विन द्वारा खोला गया। अगली एक सदी में यह आधुनिक भारत की ऐतिहासिक बहसों का साक्षी बना—यहाँ इंपीरियल लेजिस्लेटिव काउंसिल, संविधान बनाने वाली संविधान सभा और सितंबर 2023 तक भारत की संसद चली। नई संसद में स्थानांतरण के बाद इस ऐतिहासिक भवन को संविधान सदन नाम दिया गया।"
+      }
+    },
+    {
+      "key": "rashtrapati-bhavan-raisina-hill",
+      "title": "Raisina Hill: From Viceroy's House to the Republic",
+      "body": "Anchoring the western end of the Central Vista axis opposite India Gate stands Rashtrapati Bhavan on Raisina Hill. Designed by Sir Edwin Lutyens with contributions from Sir Herbert Baker, the vast residence blends classical European proportions with Indian chhatris, jaalis, and sandstone motifs. Completed in 1929 and formally inaugurated in 1931 as the Viceroy's House, it was planned as the centerpiece of British New Delhi. Less than two decades later, in 1950, the same hilltop palace became the official home of the President of an independent Indian republic.",
+      "language": "en-IN",
+      "placeName": "Rashtrapati Bhavan, Raisina Hill",
+      "latitude": 28.61444,
+      "longitude": 77.19972,
+      "era": "colonial",
+      "sourceType": "archive",
+      "sourceDetail": "Wikipedia — Rashtrapati Bhavan (Viceroy's House), completed 1929, inaugurated 1931.",
+      "permissionFrom": "Public historical record",
+      "thenPhoto": null,
+      "nowPhoto": null,
+      "originalAudio": null,
+      "permissionAudio": null,
+      "translations": {
+        "hi-IN": "इंडिया गेट के ठीक विपरीत सेंट्रल विस्टा के पश्चिमी छोर पर रायसीना हिल पर राष्ट्रपति भवन स्थित है। सर एडविन लुटियंस और सर हर्बर्ट बेकर के सहयोग से बने इस विशाल भवन में शास्त्रीय यूरोपीय अनुपात के साथ भारतीय छतरियों, जालियों और बलुआ पत्थर की शिल्पकला का अनूठा संगम है। 1929 में बनकर तैयार हुआ और 1931 में वायसराय हाउस के रूप में उद्घाटित यह महल दो दशक से भी कम समय में, 1950 में स्वतंत्र भारत के राष्ट्रपति का आधिकारिक निवास बन गया।"
+      }
     }
   ]
 }

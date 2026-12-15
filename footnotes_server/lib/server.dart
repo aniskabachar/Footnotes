@@ -7,6 +7,7 @@ import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 import 'src/cache_busting.dart';
 import 'src/generated/serverpod.dart';
 import 'src/stories/seed_loader.dart';
+import 'src/voice/narrations.dart';
 import 'src/web/routes/app_config_route.dart';
 
 /// The starting point of the Serverpod server.
@@ -107,9 +108,11 @@ void run(List<String> args) async {
   // Load the seed stories (web/seed/). A broken seed file must not take the
   // server down, so failures are only logged.
   try {
-    await pod.withSession(
+    final seeded = await pod.withSession(
       (session) => SeedLoader(session, runMode: pod.runMode).run(),
     );
+    // Warm the narration cache for seeded stories when Gnani is configured.
+    prepareNarrationsInBackground(seeded);
   } catch (e, stackTrace) {
     stderr.writeln('Seed loader failed: $e\n$stackTrace');
   }
